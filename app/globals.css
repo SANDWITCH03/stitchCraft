@@ -235,3 +235,33 @@ footer ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
 footer a{text-decoration:none}
 footer a:hover{color:var(--on-mat)}
 
+
+/* photo upload and PDF generator */
+.gen .small-title{display:block;font-weight:700;font-size:1rem;margin-bottom:10px}
+.slots{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+@media (max-width:480px){.slots{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.slot{position:relative}
+.slot label{display:flex;flex-direction:column;gap:6px;cursor:pointer}
+.slot img,.slot .ph{width:100%;aspect-ratio:3/4;border-radius:8px;object-fit:cover;border:1.5px dashed var(--line);background:var(--paper)}
+.slot .ph{display:grid;place-items:center;font-size:1.6rem;color:var(--muted)}
+.slot.has img{border-style:solid;border-color:var(--mat-text)}
+.slot-label{font-size:.85rem;font-weight:600}
+.slot-label small{color:var(--muted);font-weight:400}
+.slot .req{color:var(--pin)}
+.slot .x{position:absolute;top:4px;right:4px;width:24px;height:24px;border-radius:50%;border:0;background:rgba(0,0,0,.6);color:#fff;cursor:pointer;line-height:1}
+.linkish{background:none;border:0;padding:0;margin-top:10px;color:var(--mat-text);font-weight:600;text-decoration:underline;cursor:pointer;font-size:.9rem}
+.gen-actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:14px}
+.gen-actions .linkish{margin-top:0}
+.gen .btn[disabled]{opacity:.5;cursor:not-allowed}
+.gen-status{font-size:.88rem;color:var(--ink);margin-top:10px;min-height:1.4em}
+.gen-note{font-size:.78rem;color:var(--muted);margin-top:4px}
+.player-intro{padding:10px 16px 0;color:var(--on-mat-muted);font-size:.88rem}
+.pdf-parts{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.pdf-parts li{display:grid;grid-template-columns:32px minmax(0,1fr);gap:12px}
+.pdf-parts .n{width:28px;height:28px;border-radius:50%;background:var(--mat);color:var(--on-mat);display:grid;place-items:center;font-weight:700;font-size:.85rem}
+.pdf-parts p{color:var(--muted);font-size:.95rem;margin-top:2px}
+.sample{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:20px;align-items:center}
+@media (max-width:560px){.sample{grid-template-columns:minmax(0,1fr)}}
+.sample img{width:100%;border-radius:10px;display:block}
+.sample p{color:var(--muted);margin:8px 0 14px}
+.sample .proto{grid-column:1/-1;margin:0}

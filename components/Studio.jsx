@@ -1,26 +1,16 @@
 'use client';
 
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { PROJECTS, pickFromText, LESSON_EVENT } from '@/lib/projects';
+import { PROJECTS, LESSON_EVENT } from '@/lib/projects';
+import GuideGenerator from './GuideGenerator';
 import { TITLES, START, TOTAL, LEVELS, fmt, captionFor } from '@/lib/lesson';
 import { createLessonEngine } from '@/lib/lessonEngine';
 
-const CHIPS = [
-  ['Gingham skirt', 'A gathered gingham skirt with an elastic waist'],
-  ['Envelope cushion', 'An envelope cushion cover, 45 × 45 cm'],
-  ['Denim shorts', 'Pull-on denim shorts'],
-  ['Linen apron', 'A linen kitchen apron with a pocket'],
-];
-const GEN_STAGES = ['Reading the garment', 'Drafting pattern pieces to your size', 'Planning the sewing order', 'Building the 3D scene'];
+const GEN_STAGES = ['Loading the lesson', 'Setting up the 3D scene'];
 const levelLabel = (v) => LEVELS.find((l) => l.value === v).label;
+const levelChoice = 'some';
 
 export default function Studio() {
-  // generator form
-  const [tab, setTab] = useState('describe');
-  const [text, setText] = useState('A canvas tote bag with long handles');
-  const [photo, setPhoto] = useState(null);
-  const [pick, setPick] = useState('tote');
-  const [levelChoice, setLevelChoice] = useState('some');
 
   // current lesson
   const [lesson, setLesson] = useState({ project: 'tote', level: 'some', why: '' });
@@ -65,7 +55,7 @@ export default function Studio() {
       e.loadProject(key);
       timers.current.push(setTimeout(() => { setGenStage(-1); e.setGenerating(false); }, 250));
     }, GEN_STAGES.length * stepMs));
-  }, [levelChoice]);
+  }, []);
 
   // Buttons elsewhere on the page ("Watch in 3D") ask for a lesson through a window event.
   const loadRef = useRef(loadLesson);
@@ -80,74 +70,25 @@ export default function Studio() {
     return () => window.removeEventListener(LESSON_EVENT, onReq);
   }, []);
 
-  useEffect(() => () => { if (photo) URL.revokeObjectURL(photo); }, [photo]);
-
-  const generate = () => {
-    if (tab === 'describe') loadLesson(pickFromText(text));
-    else if (tab === 'photo') loadLesson('skirt', photo ? 'from your photo' : 'sample photo');
-    else loadLesson(pick);
-  };
 
   const p = PROJECTS[lesson.project];
-  const tabBtn = (id, label) => (
-    <button role="tab" id={`tab-${id}`} aria-selected={tab === id} aria-controls={`panel-${id}`} onClick={() => setTab(id)}>{label}</button>
-  );
 
   return (
     <header className="hero" id="studio">
       <div className="wrap hero-grid">
         <div>
-          <span className="eyebrow">3D sewing lessons, generated for you</span>
-          <h1>See every stitch <em>before</em> you sew it.</h1>
-          <p className="lede">Describe a garment or upload a photo. StitchCraft plans the pattern and the sewing order, then plays the whole thing as a 3D lesson you can pause, rewind and turn around.</p>
+          <span className="eyebrow">Photo to sewing guide</span>
+          <h1>Upload a photo. Get the <em>whole</em> pattern.</h1>
+          <p className="lede">Add a front and a back photo of the garment you love. StitchCraft makes a printable PDF with the pattern pieces drafted from a standard size chart, the fabric to buy, the cutting layout, how the pieces join, and every sewing step.</p>
 
-          <div className="gen">
-            <div className="tabs" role="tablist" aria-label="How to start">
-              {tabBtn('describe', 'Describe it')}
-              {tabBtn('photo', 'Upload a photo')}
-              {tabBtn('project', 'Pick a project')}
-            </div>
-            <div role="tabpanel" id="panel-describe" aria-labelledby="tab-describe" hidden={tab !== 'describe'}>
-              <label className="small" htmlFor="gen-text">What do you want to sew?</label>
-              <textarea id="gen-text" value={text} onChange={(e) => setText(e.target.value)} />
-              <div className="chips">
-                {CHIPS.map(([label, fill]) => (
-                  <button key={label} className="chip" onClick={() => setText(fill)}>{label}</button>
-                ))}
-              </div>
-            </div>
-            <div role="tabpanel" id="panel-photo" aria-labelledby="tab-photo" hidden={tab !== 'photo'}>
-              <label className="small" htmlFor="gen-photo">Photo, screenshot or Pinterest save</label>
-              <label className="drop" htmlFor="gen-photo">
-                {photo ? <img src={photo} alt="Your photo" /> : <span className="ph" aria-hidden="true" />}
-                <span><strong>Choose an image</strong><small>JPG, PNG or WebP up to 15 MB. Front view works best.</small></span>
-              </label>
-              <input type="file" id="gen-photo" accept="image/*" hidden onChange={(e) => {
-                const f = e.target.files?.[0]; if (f) setPhoto(URL.createObjectURL(f));
-              }} />
-            </div>
-            <div role="tabpanel" id="panel-project" aria-labelledby="tab-project" hidden={tab !== 'project'}>
-              <label className="small" htmlFor="gen-project">Starter project</label>
-              <select id="gen-project" value={pick} onChange={(e) => setPick(e.target.value)}>
-                {Object.entries(PROJECTS).map(([k, pr]) => <option key={k} value={k}>{pr.name}</option>)}
-              </select>
-            </div>
-            <div className="gen-row">
-              <div>
-                <label className="small" htmlFor="gen-level">Your experience</label>
-                <select id="gen-level" value={levelChoice} onChange={(e) => setLevelChoice(e.target.value)}>
-                  {LEVELS.map((l) => <option key={l.value} value={l.value}>{l.label}</option>)}
-                </select>
-              </div>
-              <button className="btn btn-spool" onClick={generate}>Generate 3D lesson</button>
-            </div>
-          </div>
+          <GuideGenerator />
           <div className="ruler" aria-hidden="true">
             {['0', '1', '2', '3', '4', '5', '6', '7', '8 cm'].map((n) => <span key={n}>{n}</span>)}
           </div>
         </div>
 
         <div className="player" aria-label="3D lesson player">
+          <p className="player-intro">Practise the basic seams first: this 3D lesson shows how a seam is sewn, step by step.</p>
           <div className="player-head">
             <div className="t">
               <span>{p.seam} · {p.name}</span>
