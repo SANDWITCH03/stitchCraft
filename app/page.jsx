@@ -138,20 +138,20 @@ export default function Home() {
           <div className="tiers">
             <div className="tier">
               <h3>Free</h3>
-              <div className="price">$0</div>
+              <div className="price">₹0</div>
               <ul><li>Modules 1 and 2 of the learning path</li><li>3 starter projects with 3D lessons</li><li>Print patterns in A4 and US Letter</li></ul>
               <a className="btn btn-ghost" href="/signup.html?plan=free" style={{ color: 'var(--mat-text)' }}>Start free</a>
             </div>
             <div className="tier pop">
               <span className="tag">Most popular</span>
               <h3>Learner</h3>
-              <div className="price">$7 <small>/ month</small></div>
+              <div className="price">₹299 <small>/ month</small></div>
               <ul><li>The full learning path, all 6 modules</li><li>All starter projects</li><li>Ask questions inside any lesson</li><li>20 generated lessons a month</li></ul>
               <a className="btn btn-spool" href="/signup.html?plan=learner">Try 14 days free</a>
             </div>
             <div className="tier">
               <h3>Maker</h3>
-              <div className="price">$15 <small>/ month</small></div>
+              <div className="price">₹699 <small>/ month</small></div>
               <ul><li>Everything in Learner</li><li>Photo to pattern, drafted to your measurements</li><li>Unlimited 3D lessons for your own designs</li><li>Copy-shop and A0 printing</li></ul>
               <a className="btn btn-ghost" href="/signup.html?plan=maker" style={{ color: 'var(--mat-text)' }}>Choose Maker</a>
             </div>
