@@ -75,7 +75,7 @@
 </main>
 <script>
 (function(){
-  if (Auth.current()) { location.replace('account.html'); return; }
+  if (Auth.current()) { location.replace(Auth.nextUrl('account.html')); return; }
   Auth.wirePasswordToggles();
   const f = document.getElementById('signup'), err = document.getElementById('form-err');
   const q = new URLSearchParams(location.search);
@@ -105,7 +105,7 @@
     try {
       await Auth.signUp({ name: f.name.value, email: f.email.value, password: f.password.value,
                           plan: f.querySelector('input[name=plan]:checked').value, level: f.level.value });
-      location.href = 'account.html?welcome=1';
+      location.href = Auth.nextUrl('account.html?welcome=1');
     } catch (x) {
       err.innerHTML = Auth.esc(x.message) + (Auth.exists(f.email.value) ? ' <a class="link" href="login.html?email=' + encodeURIComponent(f.email.value.trim()) + '">Log in</a>' : '');
       err.hidden = false; btn.disabled = false; btn.textContent = 'Create account';

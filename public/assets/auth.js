@@ -103,8 +103,9 @@
     },
     nextUrl(fallback) {
       const n = new URLSearchParams(location.search).get('next');
-      // only allow same-folder page names
-      return n && /^[\w-]+\.html([?#].*)?$/.test(n) ? n : (fallback || 'account.html');
+      // only allow same-folder page names, or the home page with a simple query and anchor
+      const ok = n && (/^[\w-]+\.html([?#].*)?$/.test(n) || /^\/(\?[\w=&%.-]*)?(#[\w-]*)?$/.test(n));
+      return ok ? n : (fallback || 'account.html');
     }
   };
   window.Auth = Auth;
@@ -150,8 +151,18 @@
     const homeCta = document.querySelector('[data-auth-cta]');
     if (homeCta) homeCta.innerHTML = ctaHtml();
   }
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', renderChrome);
-  else renderChrome();
+  // Keep ?next= when moving between the log in and sign up pages.
+  function carryNext() {
+    const n = new URLSearchParams(location.search).get('next');
+    if (!n) return;
+    document.querySelectorAll('a[href^="login.html"], a[href^="signup.html"], a[href^="/login.html"], a[href^="/signup.html"]').forEach((a) => {
+      const u = new URL(a.getAttribute('href'), location.href);
+      if (!u.searchParams.get('next')) { u.searchParams.set('next', n); a.setAttribute('href', u.pathname.split('/').pop() + u.search); }
+    });
+  }
+  function boot() { renderChrome(); carryNext(); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+  else boot();
 
   /* ---------- small form helpers ---------- */
   Auth.fieldError = function (input, msg) {
