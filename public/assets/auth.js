@@ -134,8 +134,8 @@
         '<nav class="nav" aria-label="Main"><div class="wrap">' +
         '<a class="logo" href="' + HOME + '">' + LOGO + 'StitchCraft</a>' +
         '<div class="nav-links">' +
-          link(HOME + '#studio', '3D Studio') + link(HOME + '#learn', 'Learn') +
-          link(HOME + '#photo', 'Photo to pattern') + link(HOME + '#projects', 'Projects') +
+          link(HOME + '#studio', 'Generate PDF') + link(HOME + '#learn', 'Learn') +
+          link(HOME + '#photo', 'What&apos;s in the PDF') + link(HOME + '#projects', 'Projects') +
           link(HOME + '#pricing', 'Pricing') +
         '</div><div class="nav-cta">' + ctaHtml() + '</div></div></nav>';
     }
