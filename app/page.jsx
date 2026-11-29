@@ -45,8 +45,8 @@ export default function Home() {
             <a href="#pricing">Pricing</a>
           </div>
           <div className="nav-cta">
-            <a className="login" href="#pricing">Log in</a>
-            <a className="btn btn-spool" href="#pricing">Start free</a>
+            <a className="login" href="/login.html">Log in</a>
+            <a className="btn btn-spool" href="/signup.html">Start free</a>
           </div>
         </div>
       </nav>
@@ -140,20 +140,20 @@ export default function Home() {
               <h3>Free</h3>
               <div className="price">$0</div>
               <ul><li>Modules 1 and 2 of the learning path</li><li>3 starter projects with 3D lessons</li><li>Print patterns in A4 and US Letter</li></ul>
-              <a className="btn btn-ghost" href="#studio" style={{ color: 'var(--mat-text)' }}>Start free</a>
+              <a className="btn btn-ghost" href="/signup.html?plan=free" style={{ color: 'var(--mat-text)' }}>Start free</a>
             </div>
             <div className="tier pop">
               <span className="tag">Most popular</span>
               <h3>Learner</h3>
               <div className="price">$7 <small>/ month</small></div>
               <ul><li>The full learning path, all 6 modules</li><li>All starter projects</li><li>Ask questions inside any lesson</li><li>20 generated lessons a month</li></ul>
-              <a className="btn btn-spool" href="#studio">Try 14 days free</a>
+              <a className="btn btn-spool" href="/signup.html?plan=learner">Try 14 days free</a>
             </div>
             <div className="tier">
               <h3>Maker</h3>
               <div className="price">$15 <small>/ month</small></div>
               <ul><li>Everything in Learner</li><li>Photo to pattern, drafted to your measurements</li><li>Unlimited 3D lessons for your own designs</li><li>Copy-shop and A0 printing</li></ul>
-              <a className="btn btn-ghost" href="#studio" style={{ color: 'var(--mat-text)' }}>Choose Maker</a>
+              <a className="btn btn-ghost" href="/signup.html?plan=maker" style={{ color: 'var(--mat-text)' }}>Choose Maker</a>
             </div>
           </div>
           <p className="note">Prices are placeholders for the prototype.</p>
@@ -190,7 +190,7 @@ export default function Home() {
           </div>
           <div><h4>Product</h4><ul><li><a href="#studio">3D Studio</a></li><li><a href="#photo">Photo to pattern</a></li><li><a href="#pricing">Pricing</a></li></ul></div>
           <div><h4>Learn</h4><ul><li><a href="#learn">Learning path</a></li><li><a href="#projects">Starter projects</a></li><li><a href="#faq">FAQ</a></li></ul></div>
-          <div><h4>Company</h4><ul><li><a href="#top">About</a></li><li><a href="#top">Contact</a></li><li>© 2026 StitchCraft</li></ul></div>
+          <div><h4>Company</h4><ul><li><a href="/about.html">About</a></li><li><a href="/contact.html">Contact</a></li><li><a href="/terms.html">Terms &amp; privacy</a></li><li>© 2026 StitchCraft</li></ul></div>
         </div>
       </footer>
     </>

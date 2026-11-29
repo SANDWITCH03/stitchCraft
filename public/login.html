@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Log in · StitchCraft</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Narrow:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="assets/site.css">
+<script src="assets/auth.js"></script>
+</head>
+<body>
+<div id="site-nav"></div>
+<main class="auth">
+  <aside class="mat">
+    <div>
+      <h2>Pick up the thread <em>where you left off.</em></h2>
+      <p>Your lessons, saved patterns and measurements are waiting for you.</p>
+      <ul>
+        <li>Resume any 3D lesson at the exact step</li>
+        <li>Reprint patterns drafted to your size</li>
+        <li>See how far along the learning path you are</li>
+      </ul>
+    </div>
+    <p class="quote">Tip of the day: press your seam flat before you press it open. It sets the stitches and gives a crisper edge.<b>From Module 2 · Pressing</b></p>
+  </aside>
+
+  <div class="auth-panel">
+    <div class="form-card">
+      <span class="eyebrow">Welcome back</span>
+      <h1>Log in to StitchCraft</h1>
+      <p class="lede">New here? <a class="link" href="signup.html">Create a free account</a>.</p>
+
+      <form id="login" novalidate>
+        <div class="alert error" id="form-err" role="alert" hidden></div>
+        <div class="alert ok" id="form-ok" role="status" hidden></div>
+        <div class="field">
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email" autocomplete="email" required>
+        </div>
+        <div class="field">
+          <label for="password">Password</label>
+          <div class="pw">
+            <input id="password" name="password" type="password" autocomplete="current-password" required>
+            <button type="button" aria-label="Show password">Show</button>
+          </div>
+        </div>
+        <div class="row">
+          <label class="check"><input type="checkbox" id="remember" checked> Keep me logged in</label>
+          <a class="link" href="forgot-password.html">Forgot password?</a>
+        </div>
+        <button class="btn btn-mat btn-block" type="submit" id="go">Log in</button>
+      </form>
+      <p class="switch">Don’t have an account? <a class="link" href="signup.html">Sign up free</a></p>
+    </div>
+  </div>
+</main>
+<script>
+(function(){
+  Auth.wirePasswordToggles();
+  const f = document.getElementById('login'), err = document.getElementById('form-err'), ok = document.getElementById('form-ok');
+  const q = new URLSearchParams(location.search);
+  if (q.get('email')) f.email.value = q.get('email');
+  if (q.get('reset')) { ok.textContent = 'Your password was changed. Log in with the new one.'; ok.hidden = false; }
+  if (q.get('bye')) { ok.textContent = 'You are logged out. See you next time.'; ok.hidden = false; }
+  if (Auth.current() && !q.get('bye') && !q.get('reset')) { location.replace(Auth.nextUrl()); return; }
+
+  f.addEventListener('submit', async e => {
+    e.preventDefault(); err.hidden = true; ok.hidden = true;
+    let bad = false;
+    if (!Auth.validEmail(f.email.value)) { Auth.fieldError(f.email, 'Enter the email you signed up with.'); bad = true; } else Auth.fieldError(f.email);
+    if (!f.password.value) { Auth.fieldError(f.password, 'Enter your password.'); bad = true; } else Auth.fieldError(f.password);
+    if (bad) { f.querySelector('[aria-invalid]').focus(); return; }
+    const btn = document.getElementById('go'); btn.disabled = true; btn.textContent = 'Logging in…';
+    try {
+      await Auth.logIn(f.email.value, f.password.value, document.getElementById('remember').checked);
+      location.href = Auth.nextUrl();
+    } catch (x) {
+      err.innerHTML = Auth.esc(x.message) + (Auth.exists(f.email.value) ? '' : ' <a class="link" href="signup.html?email=' + encodeURIComponent(f.email.value.trim()) + '">Sign up with this email?</a>');
+      err.hidden = false; btn.disabled = false; btn.textContent = 'Log in';
+    }
+  });
+})();
+</script>
+</body>
+</html>

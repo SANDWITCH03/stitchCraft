@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sign up · StitchCraft</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Narrow:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="assets/site.css">
+<script src="assets/auth.js"></script>
+</head>
+<body>
+<div id="site-nav"></div>
+<main class="auth">
+  <aside class="mat">
+    <div>
+      <h2>Learn to sew, <em>one seam at a time.</em></h2>
+      <p>Make a free account to save your progress through the learning path and keep every pattern you draft.</p>
+      <ul>
+        <li>Modules 1 and 2 free, forever</li>
+        <li>3D lessons you can turn, pause and slow down</li>
+        <li>Patterns that print on A4 or US Letter</li>
+        <li>No card needed for the 14-day trial</li>
+      </ul>
+    </div>
+    <p class="quote">Your first project, a canvas tote bag, takes about 1.5 hours and three straight seams.<b>Starter project 1</b></p>
+  </aside>
+
+  <div class="auth-panel">
+    <div class="form-card">
+      <span class="eyebrow">Start free</span>
+      <h1>Create your account</h1>
+      <p class="lede">Already have one? <a class="link" href="login.html">Log in</a>.</p>
+
+      <form id="signup" novalidate>
+        <div class="alert error" id="form-err" role="alert" hidden></div>
+        <div class="field">
+          <label for="name">Your name</label>
+          <input id="name" name="name" autocomplete="name" required>
+        </div>
+        <div class="field">
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email" autocomplete="email" required>
+        </div>
+        <div class="field">
+          <label for="password">Password</label>
+          <div class="pw">
+            <input id="password" name="password" type="password" autocomplete="new-password" minlength="8" required>
+            <button type="button" aria-label="Show password">Show</button>
+          </div>
+          <div class="strength" aria-hidden="true"><i id="meter"></i></div>
+          <p class="hint" id="pw-hint">At least 8 characters. A number or symbol makes it stronger.</p>
+        </div>
+        <div class="field">
+          <label for="level">How much have you sewn before?</label>
+          <select id="level" name="level">
+            <option value="new">Never, I’m starting from zero</option>
+            <option value="some">I’ve sewn a few things</option>
+            <option value="confident">I’m comfortable with a machine</option>
+          </select>
+        </div>
+        <fieldset class="plans">
+          <legend>Plan</legend>
+          <label><input type="radio" name="plan" value="free" checked><b>Free</b><small>$0</small></label>
+          <label><input type="radio" name="plan" value="learner"><b>Learner</b><small>14 days free</small></label>
+          <label><input type="radio" name="plan" value="maker"><b>Maker</b><small>14 days free</small></label>
+        </fieldset>
+        <div class="field">
+          <label class="check"><input type="checkbox" id="terms" required> <span>I agree to the <a class="link" href="terms.html" target="_blank">terms and privacy notice</a>.</span></label>
+        </div>
+        <button class="btn btn-mat btn-block" type="submit" id="go">Create account</button>
+      </form>
+      <p class="switch">Already sewing with us? <a class="link" href="login.html">Log in</a></p>
+    </div>
+  </div>
+</main>
+<script>
+(function(){
+  if (Auth.current()) { location.replace('account.html'); return; }
+  Auth.wirePasswordToggles();
+  const f = document.getElementById('signup'), err = document.getElementById('form-err');
+  const q = new URLSearchParams(location.search);
+  if (q.get('email')) f.email.value = q.get('email');
+  if (Auth.PLANS[q.get('plan')]) f.querySelector('input[name=plan][value="' + q.get('plan') + '"]').checked = true;
+
+  const meter = document.getElementById('meter');
+  f.password.addEventListener('input', () => {
+    const v = f.password.value;
+    let s = 0; if (v.length >= 8) s++; if (v.length >= 12) s++; if (/\d/.test(v)) s++; if (/[^\w]/.test(v)) s++; if (/[A-Z]/.test(v) && /[a-z]/.test(v)) s++;
+    meter.style.width = Math.min(100, s * 20) + '%';
+    meter.style.background = s <= 1 ? 'var(--pin)' : s <= 3 ? 'var(--spool)' : 'var(--ok)';
+  });
+
+  f.addEventListener('submit', async e => {
+    e.preventDefault(); err.hidden = true;
+    const checks = [
+      [f.name, f.name.value.trim().length >= 2, 'Tell us your name.'],
+      [f.email, Auth.validEmail(f.email.value), 'Enter a valid email, like you@example.com.'],
+      [f.password, f.password.value.length >= 8, 'Use at least 8 characters.'],
+      [document.getElementById('terms'), document.getElementById('terms').checked, 'Please agree to the terms to continue.']
+    ];
+    let first = null;
+    checks.forEach(([el, good, msg]) => { Auth.fieldError(el, good ? null : msg); if (!good && !first) first = el; });
+    if (first) { first.focus(); return; }
+    const btn = document.getElementById('go'); btn.disabled = true; btn.textContent = 'Creating your account…';
+    try {
+      await Auth.signUp({ name: f.name.value, email: f.email.value, password: f.password.value,
+                          plan: f.querySelector('input[name=plan]:checked').value, level: f.level.value });
+      location.href = 'account.html?welcome=1';
+    } catch (x) {
+      err.innerHTML = Auth.esc(x.message) + (Auth.exists(f.email.value) ? ' <a class="link" href="login.html?email=' + encodeURIComponent(f.email.value.trim()) + '">Log in</a>' : '');
+      err.hidden = false; btn.disabled = false; btn.textContent = 'Create account';
+    }
+  });
+})();
+</script>
+</body>
+</html>

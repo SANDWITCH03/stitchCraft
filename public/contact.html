@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact · StitchCraft</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Narrow:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="assets/site.css">
+<script src="assets/auth.js"></script>
+</head>
+<body>
+<div id="site-nav"></div>
+<main>
+  <header class="page-head">
+    <div class="wrap">
+      <span class="eyebrow">Contact</span>
+      <h1>Stuck on a seam? Ask us.</h1>
+      <p class="lede">Questions about a lesson, a pattern, your account or pricing. We read every message.</p>
+    </div>
+  </header>
+
+  <section class="section">
+    <div class="wrap grid-2">
+      <div class="card">
+        <h2>Send a message</h2>
+        <div class="alert ok" id="sent" role="status" hidden style="margin-top:16px"></div>
+        <form id="contact" novalidate>
+          <div class="field"><label for="name">Name</label><input id="name" autocomplete="name" required></div>
+          <div class="field"><label for="email">Email</label><input id="email" type="email" autocomplete="email" required></div>
+          <div class="field">
+            <label for="topic">What is it about?</label>
+            <select id="topic">
+              <option>A 3D lesson</option>
+              <option>Photo to pattern</option>
+              <option>My account or plan</option>
+              <option>Something else</option>
+            </select>
+          </div>
+          <div class="field"><label for="msg">Message</label><textarea id="msg" required></textarea></div>
+          <button class="btn btn-mat" type="submit">Send message</button>
+        </form>
+      </div>
+      <div class="stack">
+        <div class="card"><h3>Quick answers</h3><p>Seam allowances, printing and the photo-to-pattern accuracy are covered in the <a class="link" href="/#faq">FAQ</a>.</p></div>
+        <div class="card"><h3>Account help</h3><p>Forgot your password? <a class="link" href="forgot-password.html">Reset it here</a>. To change plan, open <a class="link" href="account.html">My account</a>.</p></div>
+        <div class="card"><h3>Response time</h3><p>We usually reply within two working days.</p></div>
+      </div>
+    </div>
+  </section>
+</main>
+<div id="site-footer"></div>
+<script>
+(function(){
+  const f = document.getElementById('contact'), sent = document.getElementById('sent');
+  const me = Auth.current();
+  if (me) { f.name.value = me.name; f.email.value = me.email; }
+  f.addEventListener('submit', e => {
+    e.preventDefault();
+    const checks = [[f.name, f.name.value.trim().length >= 2, 'Tell us your name.'],
+                    [f.email, Auth.validEmail(f.email.value), 'Enter an email so we can reply.'],
+                    [f.msg, f.msg.value.trim().length >= 5, 'Write a short message.']];
+    let first = null;
+    checks.forEach(([el, ok, m]) => { Auth.fieldError(el, ok ? null : m); if (!ok && !first) first = el; });
+    if (first) { first.focus(); return; }
+    // Prototype: keep messages in this browser. Swap for a free form service (e.g. Formspree) to receive them by email.
+    try {
+      const box = JSON.parse(localStorage.getItem('sc_messages') || '[]');
+      box.push({ name: f.name.value.trim(), email: f.email.value.trim(), topic: f.topic.value, msg: f.msg.value.trim(), at: new Date().toISOString() });
+      localStorage.setItem('sc_messages', JSON.stringify(box));
+    } catch (x) {}
+    sent.textContent = 'Thanks, ' + f.name.value.trim().split(/\s+/)[0] + '. Your message is saved and we’ll reply to ' + f.email.value.trim() + '.';
+    sent.hidden = false; f.msg.value = '';
+  });
+})();
+</script>
+</body>
+</html>
