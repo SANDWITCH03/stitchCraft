@@ -28,9 +28,9 @@
   const norm = e => String(e || '').trim().toLowerCase();
   const users = () => read(USERS_KEY, {});
   const PLANS = {
-    free:    { name: 'Free',    price: '$0' },
-    learner: { name: 'Learner', price: '$7 / month' },
-    maker:   { name: 'Maker',   price: '$15 / month' }
+    free:    { name: 'Free',    price: '₹0' },
+    learner: { name: 'Learner', price: '₹299 / month' },
+    maker:   { name: 'Maker',   price: '₹699 / month' }
   };
 
   const Auth = {
