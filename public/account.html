@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My account · StitchCraft</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Narrow:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="assets/site.css">
+<script src="assets/auth.js"></script>
+<script>Auth.requireLogin();</script>
+</head>
+<body>
+<div id="site-nav"></div>
+<main>
+  <header class="page-head">
+    <div class="wrap">
+      <span class="eyebrow" id="hello-eyebrow">My account</span>
+      <h1 id="hello">Your sewing room</h1>
+      <p class="lede" id="hello-sub">Pick up your learning path, change your plan or update your details.</p>
+      <dl class="stats" style="color:var(--on-mat)">
+        <div class="stat"><dt style="color:var(--on-mat-muted)">Plan</dt><dd id="st-plan">Free</dd></div>
+        <div class="stat"><dt style="color:var(--on-mat-muted)">Modules finished</dt><dd id="st-done">0 of 6</dd></div>
+        <div class="stat"><dt style="color:var(--on-mat-muted)" id="st-third-label">Member since</dt><dd id="st-third">Today</dd></div>
+      </dl>
+    </div>
+  </header>
+
+  <section class="section">
+    <div class="wrap grid-2">
+      <div class="card">
+        <div class="row" style="margin-bottom:6px">
+          <h2>Your learning path</h2>
+          <a class="btn btn-spool" href="/#studio">Make a sewing guide</a>
+        </div>
+        <p class="muted" id="path-note">Tick a module off when you finish it.</p>
+        <ol class="progress" id="path"></ol>
+      </div>
+
+      <div class="stack">
+        <div class="card">
+          <h2>Your plan</h2>
+          <p style="margin-top:6px" id="plan-text"></p>
+          <form id="plan-form" style="margin-top:14px">
+            <fieldset class="plans" style="grid-template-columns:minmax(0,1fr)">
+              <legend class="sr">Choose a plan</legend>
+              <label><input type="radio" name="plan" value="free"><b>Free · $0</b><small>Modules 1 and 2, 3 starter projects</small></label>
+              <label><input type="radio" name="plan" value="learner"><b>Learner · $7 / month</b><small>All 6 modules, 20 generated lessons a month</small></label>
+              <label><input type="radio" name="plan" value="maker"><b>Maker · $15 / month</b><small>Photo to pattern, unlimited 3D lessons</small></label>
+            </fieldset>
+            <button class="btn btn-mat" type="submit">Save plan</button>
+            <p class="hint muted" style="font-size:.8rem">Prototype: no payment is taken.</p>
+          </form>
+        </div>
+
+        <div class="card">
+          <h2>Profile</h2>
+          <form id="profile">
+            <div class="alert ok" id="saved" role="status" hidden>Saved.</div>
+            <div class="field"><label for="name">Name</label><input id="name" autocomplete="name" required></div>
+            <div class="field"><label for="email">Email</label><input id="email" type="email" disabled><p class="hint">Email can’t be changed in the prototype.</p></div>
+            <div class="field">
+              <label for="level">Sewing experience</label>
+              <select id="level">
+                <option value="new">Never, I’m starting from zero</option>
+                <option value="some">I’ve sewn a few things</option>
+                <option value="confident">I’m comfortable with a machine</option>
+              </select>
+            </div>
+            <button class="btn btn-mat" type="submit">Save profile</button>
+          </form>
+        </div>
+
+        <div class="card">
+          <h2>Sign out</h2>
+          <div class="row" style="margin-top:12px;justify-content:flex-start">
+            <button class="btn btn-ghost" id="logout">Log out</button>
+            <button class="btn btn-ghost danger" id="delete">Delete account</button>
+          </div>
+          <p class="hint muted" id="del-confirm" hidden style="margin-top:10px">Click “Delete account” again to confirm. This removes your progress from this browser.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+<div id="site-footer"></div>
+<style>.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}</style>
+<script>
+(function(){
+  let me = Auth.current(); if (!me) return;
+  const MODULES = [
+    ['Know your machine', 'Threading, winding a bobbin, stitch length and tension.', '5 lessons · 40 min'],
+    ['Hand stitches', 'Running stitch, slip stitch, sewing on a button.', '4 lessons · 30 min'],
+    ['Straight seams', 'Pinning, backstitching and pressing. You make a tote bag.', '6 lessons · 1.5 h'],
+    ['Curves and corners', 'Clipping, notching and turning corners. You make a cushion cover.', '6 lessons · 2 h'],
+    ['Hems, elastic and finishes', 'Double-fold hems, casings and zigzag edges. You make a gathered skirt.', '7 lessons · 2.5 h'],
+    ['Your first garment', 'Reading a pattern, fitting and sewing pull-on shorts.', '9 lessons · 4 h']
+  ];
+  const $ = id => document.getElementById(id);
+  const first = me.name.split(/\s+/)[0];
+
+  if (new URLSearchParams(location.search).get('welcome')) {
+    $('hello-eyebrow').textContent = 'Account created';
+    $('hello').textContent = 'Welcome to StitchCraft, ' + first + '!';
+    $('hello-sub').textContent = 'Start with Module 1 below, or jump straight into the 3D studio and watch your first seam.';
+  } else {
+    $('hello').textContent = 'Welcome back, ' + first;
+  }
+
+  function render() {
+    me = Auth.current();
+    const done = me.modulesDone || [];
+    const open = me.plan === 'free' ? 2 : 6;
+    $('st-plan').textContent = Auth.PLANS[me.plan].name;
+    $('st-done').textContent = done.length + ' of 6';
+    if (me.trialEnds && new Date(me.trialEnds) > new Date()) {
+      $('st-third-label').textContent = 'Trial days left';
+      $('st-third').textContent = Math.ceil((new Date(me.trialEnds) - new Date()) / 864e5);
+    } else {
+      $('st-third-label').textContent = 'Member since';
+      $('st-third').textContent = new Date(me.created).toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' });
+    }
+    $('path-note').textContent = me.plan === 'free'
+      ? 'Modules 1 and 2 are free. Upgrade to Learner to unlock Modules 3 to 6.'
+      : 'Tick a module off when you finish it.';
+    $('path').innerHTML = MODULES.map((m, i) => {
+      const isDone = done.includes(i), locked = i >= open;
+      return '<li class="' + (isDone ? 'done' : '') + (locked ? ' locked' : '') + '">' +
+        '<span class="n">' + (isDone ? '✓' : i + 1) + '</span>' +
+        '<div><h3>' + m[0] + '</h3><small>' + m[1] + ' ' + m[2] + '</small></div>' +
+        (locked ? '<a class="pill" href="#plan-form" style="text-decoration:none">Locked</a>'
+                : '<button data-i="' + i + '">' + (isDone ? 'Undo' : 'Mark done') + '</button>') +
+        '</li>';
+    }).join('');
+    $('plan-text').textContent = 'You are on the ' + Auth.PLANS[me.plan].name + ' plan (' + Auth.PLANS[me.plan].price + ').';
+    document.querySelector('#plan-form input[value="' + me.plan + '"]').checked = true;
+    $('name').value = me.name; $('email').value = me.email; $('level').value = me.level || 'new';
+    const cta = document.querySelector('.nav-cta'); if (cta) cta.innerHTML = Auth.ctaHtml();
+  }
+  render();
+
+  $('path').addEventListener('click', e => {
+    const b = e.target.closest('button[data-i]'); if (!b) return;
+    const i = +b.dataset.i, done = new Set(me.modulesDone || []);
+    done.has(i) ? done.delete(i) : done.add(i);
+    Auth.update({ modulesDone: [...done].sort() }); render();
+  });
+  $('plan-form').addEventListener('submit', e => {
+    e.preventDefault();
+    const plan = e.target.querySelector('input[name=plan]:checked').value;
+    const trialEnds = plan === 'free' ? null : (me.trialEnds || new Date(Date.now() + 14 * 864e5).toISOString());
+    Auth.update({ plan, trialEnds }); render();
+  });
+  $('profile').addEventListener('submit', e => {
+    e.preventDefault();
+    if ($('name').value.trim().length < 2) { Auth.fieldError($('name'), 'Tell us your name.'); return; }
+    Auth.fieldError($('name'));
+    Auth.update({ name: $('name').value.trim(), level: $('level').value }); render();
+    $('saved').hidden = false; setTimeout(() => $('saved').hidden = true, 2500);
+  });
+  $('logout').addEventListener('click', () => { Auth.logOut(); location.href = 'login.html?bye=1'; });
+  let armed = false;
+  $('delete').addEventListener('click', () => {
+    if (!armed) { armed = true; $('del-confirm').hidden = false; $('delete').textContent = 'Yes, delete it'; return; }
+    Auth.deleteAccount(); location.href = '/';
+  });
+})();
+</script>
+</body>
+</html>

@@ -42,6 +42,8 @@ Then open http://localhost:3000.
 | `lib/lessonEngine.js` | The three.js 3D scene and animation |
 | `lib/lesson.js` | Lesson steps, timings and captions |
 | `lib/projects.js` | Starter projects (fabric, colours, names) |
+| `public/*.html` | Log in, sign up, account, forgot password, about, contact and terms pages (plain HTML) |
+| `public/assets/` | Shared styles and the sign-in script for those pages |
 
 To change the colours, edit the variables at the top of `app/globals.css`.
 
@@ -49,7 +51,7 @@ To change the colours, edit the variables at the top of `app/globals.css`.
 
 - Connect a real AI model that turns a description or photo into a lesson plan (pieces, steps, seam allowances), which the 3D engine then plays.
 - Draft real paper patterns from measurements (for example with the open-source FreeSewing library).
-- Accounts and saved progress.
+- Real accounts and saved progress. Sign-up and log-in work today, but accounts are stored only in the visitor's own browser, so they are a stand-in until a free backend such as Supabase or Firebase is added.
 
 ## Photo to PDF sewing guide
 
