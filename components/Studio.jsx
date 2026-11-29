@@ -78,8 +78,8 @@ export default function Studio() {
       <div className="wrap hero-grid">
         <div>
           <span className="eyebrow">Photo to sewing guide</span>
-          <h1>Upload a photo. Get the <em>whole</em> pattern.</h1>
-          <p className="lede">Add a front and a back photo of the garment you love. StitchCraft makes a printable PDF with the pattern pieces drafted from a standard size chart, the fabric to buy, the cutting layout, how the pieces join, and every sewing step.</p>
+          <h1>Tell us what to sew. Get the <em>whole</em> pattern.</h1>
+          <p className="lede">Describe what you want to sew, upload a front and back photo of a garment you love, or pick a starter project. StitchCraft makes a printable PDF with the pattern pieces drafted from a standard size chart, the fabric to buy, the cutting layout, how the pieces join, and every sewing step.</p>
 
           <GuideGenerator />
           <div className="ruler" aria-hidden="true">

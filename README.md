@@ -55,9 +55,10 @@ To change the colours, edit the variables at the top of `app/globals.css`.
 
 ## Photo to PDF sewing guide
 
-The hero card takes a **front** and a **back** photo (required) plus optional left and right side photos, a size from the standard chart, and makes a PDF in the browser with jsPDF. Nothing is uploaded to a server.
+The hero card has three ways in, all ending in **Generate PDF**: *Describe it* (free text, matched to a template by keywords), *Upload photos* (front and back required, left and right optional) and *Pick a project*. The PDF is made in the browser with jsPDF; nothing is uploaded. Downloading needs a login: logged-out visitors are sent to log in or sign up, the PDF waits in IndexedDB, and they come back to `/?pdf=ready#studio` to download it (`lib/authClient.js`).
 
 - `lib/guide/sizes.js`: standard size chart (XS to XXL, cm and inches).
+- `lib/guide/templates/projects.js`: tote, cushion, skirt, shorts, apron and scrunchie templates.
 - `lib/guide/templates/blouse.js`: the sweetheart lace-up blouse template. `draft(m)` turns measurements into pattern pieces, cords and notions; `steps(d)` is the sewing order.
 - `lib/guide/layout.js`: places pieces on folded fabric and works out how much to buy.
 - `lib/guide/buildPdf.js`: draws the PDF (cover, measurements, fabric, drafting pages, cutting layout, cut pieces, joining map, steps, glossary).

@@ -265,3 +265,8 @@ footer a:hover{color:var(--on-mat)}
 .sample img{width:100%;border-radius:10px;display:block}
 .sample p{color:var(--muted);margin:8px 0 14px}
 .sample .proto{grid-column:1/-1;margin:0}
+.gate{margin-top:14px;border:1.5px solid var(--spool);background:var(--paper);border-radius:var(--r);padding:14px}
+.gate p{color:var(--muted);font-size:.9rem;margin:4px 0 10px}
+.gate-actions{display:flex;gap:10px;flex-wrap:wrap}
+.gen .tabs{margin-bottom:4px}
+.gen select:disabled{opacity:.6}
