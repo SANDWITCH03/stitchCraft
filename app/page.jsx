@@ -38,9 +38,9 @@ export default function Home() {
         <div className="wrap">
           <a className="logo" href="#top"><Logo />StitchCraft</a>
           <div className="nav-links">
-            <a href="#studio">3D Studio</a>
+            <a href="#studio">Generate PDF</a>
             <a href="#learn">Learn</a>
-            <a href="#photo">Photo to pattern</a>
+            <a href="#photo">What&apos;s in the PDF</a>
             <a href="#projects">Projects</a>
             <a href="#pricing">Pricing</a>
           </div>
@@ -65,12 +65,12 @@ export default function Home() {
       <section id="how">
         <div className="wrap">
           <span className="eyebrow">How it works</span>
-          <h2 style={{ marginTop: 12 }}>From an idea to a finished seam in four steps</h2>
+          <h2 style={{ marginTop: 12 }}>From a photo to a finished garment in four steps</h2>
           <div className="steps">
-            <div className="step"><h3>Tell us what to make</h3><p>Type a sentence, upload a photo of a garment you love, or choose a starter project.</p></div>
-            <div className="step"><h3>AI drafts the plan</h3><p>It works out the pattern pieces for your measurements and the order to sew them in.</p></div>
-            <div className="step"><h3>Watch it sewn in 3D</h3><p>Every step plays as an animated scene. Slow it down, rewind, or turn the fabric to see the back.</p></div>
-            <div className="step"><h3>Print and sew along</h3><p>Print the pattern at true scale and keep the lesson open next to your machine.</p></div>
+            <div className="step"><h3>Upload front and back</h3><p>Add a front and a back photo of the garment. Left and right side photos are optional but help with sleeves and details.</p></div>
+            <div className="step"><h3>Pick your size</h3><p>Choose from the standard size chart. Every piece is drafted from those measurements.</p></div>
+            <div className="step"><h3>Generate the PDF</h3><p>Pattern pieces, fabric to buy, cutting layout, how the pieces join and every step, in one file.</p></div>
+            <div className="step"><h3>Cut and sew along</h3><p>Mark the pieces on your fabric with chalk using the measurements, then follow the numbered steps.</p></div>
           </div>
         </div>
       </section>
@@ -105,9 +105,9 @@ export default function Home() {
 
       <section id="photo">
         <div className="wrap">
-          <span className="eyebrow">Photo to pattern</span>
-          <h2 style={{ marginTop: 12 }}>Saw something you want to sew? Show us.</h2>
-          <p className="lede" style={{ marginTop: 14 }}>Upload a photo of any garment. You get a printable paper pattern drafted to your measurements, a 3D video guide for every step, or both.</p>
+          <span className="eyebrow">Inside the PDF</span>
+          <h2 style={{ marginTop: 12 }}>Everything you need to sew it, in order.</h2>
+          <p className="lede" style={{ marginTop: 14 }}>Each guide is drafted for the size you pick and written for beginners. Here is what you get, and a sample made from a real blouse photo.</p>
           <PhotoToGuide />
         </div>
       </section>
@@ -188,7 +188,7 @@ export default function Home() {
             <a className="logo" href="#top" style={{ color: 'var(--on-mat)' }}>StitchCraft</a>
             <p style={{ marginTop: 10, maxWidth: '32ch' }}>Learn to sew by watching every step in 3D, then make it yourself.</p>
           </div>
-          <div><h4>Product</h4><ul><li><a href="#studio">3D Studio</a></li><li><a href="#photo">Photo to pattern</a></li><li><a href="#pricing">Pricing</a></li></ul></div>
+          <div><h4>Product</h4><ul><li><a href="#studio">Generate PDF</a></li><li><a href="#photo">Photo to pattern</a></li><li><a href="#pricing">Pricing</a></li></ul></div>
           <div><h4>Learn</h4><ul><li><a href="#learn">Learning path</a></li><li><a href="#projects">Starter projects</a></li><li><a href="#faq">FAQ</a></li></ul></div>
           <div><h4>Company</h4><ul><li><a href="#top">About</a></li><li><a href="#top">Contact</a></li><li>© 2026 StitchCraft</li></ul></div>
         </div>
