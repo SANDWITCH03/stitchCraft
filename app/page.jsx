@@ -1,4 +1,5 @@
 import Studio from '@/components/Studio';
+import NavCta from '@/components/NavCta';
 import PhotoToGuide from '@/components/PhotoToGuide';
 import WatchButton from '@/components/WatchButton';
 import { PROJECTS } from '@/lib/projects';
@@ -44,10 +45,7 @@ export default function Home() {
             <a href="#projects">Projects</a>
             <a href="#pricing">Pricing</a>
           </div>
-          <div className="nav-cta">
-            <a className="login" href="/login.html">Log in</a>
-            <a className="btn btn-spool" href="/signup.html">Start free</a>
-          </div>
+          <NavCta />
         </div>
       </nav>
 
