@@ -60,11 +60,12 @@ The hero card has three ways in, all ending in **Generate PDF**: *Describe it* (
 - `lib/guide/sizes.js`: standard size chart (XS to XXL, cm and inches).
 - `lib/guide/templates/projects.js`: tote, cushion, skirt, shorts, apron and scrunchie templates.
 - `lib/guide/templates/blouse.js`: the sweetheart lace-up blouse template. `draft(m)` turns measurements into pattern pieces, cords and notions; `steps(d)` is the sewing order.
+- `lib/guide/templates/gown.js`: the floor-length A-line gown with a pleated wrap bodice, cap sleeves, V back with zip, pleated skirt, belt and bows. Same exports as the blouse. Its reference photos are `public/samples/gown-*.jpg`.
 - `lib/guide/layout.js`: places pieces on folded fabric and works out how much to buy.
 - `lib/guide/buildPdf.js`: draws the PDF (cover, measurements, fabric, drafting pages, cutting layout, cut pieces, joining map, steps, glossary).
 - `lib/guide/photo.js`: in-browser photo helpers. Recognition compares a 64-bit difference hash (dHash) of the front and back photos with the template's reference photos; anything that does not match gets the closest template, and the PDF says so.
 - Fonts: Archivo Narrow (SIL OFL, `public/fonts/OFL.txt`), the free match for Arial Narrow.
 
-Rebuild the sample PDF: `node scripts/make-sample-pdf.mjs M public/samples/sample-guide-M.pdf`
+Rebuild the sample PDF: `node scripts/make-sample-pdf.mjs M public/samples/sample-guide-M.pdf` (blouse), or `node scripts/make-sample-pdf.mjs M public/samples/sample-gown-guide-M.pdf gown` (gown).
 
 To add a garment style, add a template next to `blouse.js` with the same `meta`, `draft` and `steps` exports and register it in `lib/guide/index.js`.
