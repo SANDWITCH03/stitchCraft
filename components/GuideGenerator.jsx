@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { SIZES, DEFAULT_SIZE } from '@/lib/guide/sizes';
-import { TEMPLATES, BLOUSE_ID, makeGuide, templateFromText } from '@/lib/guide/index';
+import { TEMPLATES, BLOUSE_ID, GOWN_ID, makeGuide, templateFromText } from '@/lib/guide/index';
 import { PROJECTS } from '@/lib/projects';
 import { currentUser, loginUrl, signupUrl, savePending, loadPending, clearPending } from '@/lib/authClient';
 
@@ -12,17 +12,21 @@ const SLOTS = [
   { key: 'left', label: 'Left side', required: false },
   { key: 'right', label: 'Right side', required: false },
 ];
-const SAMPLE = { front: '/samples/blouse-front.jpg', back: '/samples/blouse-back.jpg', right: '/samples/blouse-sleeve.jpg' };
+const SAMPLES = {
+  blouse: { label: 'blouse', photos: { front: '/samples/blouse-front.jpg', back: '/samples/blouse-back.jpg', right: '/samples/blouse-sleeve.jpg' } },
+  gown: { label: 'gown', photos: { front: '/samples/gown-front.jpg', back: '/samples/gown-back.jpg', left: '/samples/gown-bodice.jpg', right: '/samples/gown-bow.jpg' } },
+};
 const MATCH_LIMIT = 12; // dHash bits out of 64
 const CHIPS = [
   ['Saree blouse', 'A sweetheart neck saree blouse with puff sleeves and a lace-up back'],
+  ['Evening gown', 'A floor-length pleated gown with a wrap bodice, cap sleeves and a belt with a bow'],
   ['Gingham skirt', 'A gathered gingham skirt with an elastic waist'],
   ['Envelope cushion', 'An envelope cushion cover, 45 × 45 cm'],
   ['Denim shorts', 'Pull-on denim shorts'],
   ['Linen apron', 'A linen kitchen apron with a pocket'],
 ];
-// Starter projects in the picker, plus the blouse.
-const PICKS = [[BLOUSE_ID, TEMPLATES[BLOUSE_ID].meta.name], ...Object.keys(PROJECTS).filter((k) => TEMPLATES[k]).map((k) => [k, PROJECTS[k].name])];
+// Starter projects in the picker, plus the blouse and the gown.
+const PICKS = [[BLOUSE_ID, TEMPLATES[BLOUSE_ID].meta.name], [GOWN_ID, TEMPLATES[GOWN_ID].meta.name], ...Object.keys(PROJECTS).filter((k) => TEMPLATES[k]).map((k) => [k, PROJECTS[k].name])];
 const hexToRgb = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
 const BLOUSE_RGB = [156, 23, 71];
 
@@ -69,9 +73,9 @@ export default function GuideGenerator() {
     setResult(null); setGate(false);
   };
 
-  const useSample = async () => {
-    setStatus('Loading the sample blouse photos…');
-    const entries = await Promise.all(Object.entries(SAMPLE).map(async ([k, u]) => {
+  const useSample = async (which) => {
+    setStatus(`Loading the sample ${SAMPLES[which].label} photos…`);
+    const entries = await Promise.all(Object.entries(SAMPLES[which].photos).map(async ([k, u]) => {
       const b = await fetch(u).then((r) => r.blob());
       return [k, new File([b], u.split('/').pop(), { type: 'image/jpeg' })];
     }));
@@ -117,12 +121,12 @@ export default function GuideGenerator() {
         templateId = found || 'tote';
         match = found
           ? { status: 'described', note: `Made from your description: "${text.trim().slice(0, 140)}". The closest project StitchCraft knows is the ${TEMPLATES[templateId].meta.name.toLowerCase()}.` }
-          : { status: 'template', note: `StitchCraft did not recognise "${text.trim().slice(0, 100)}" yet, so this guide is for the closest beginner project, a ${TEMPLATES[templateId].meta.name.toLowerCase()}. Try words like blouse, skirt, shorts, cushion, apron or tote.` };
+          : { status: 'template', note: `StitchCraft did not recognise "${text.trim().slice(0, 100)}" yet, so this guide is for the closest beginner project, a ${TEMPLATES[templateId].meta.name.toLowerCase()}. Try words like blouse, gown, skirt, shorts, cushion, apron or tote.` };
       } else {
         templateId = pick;
         match = { status: 'project' };
       }
-      if (!fabricRGB) fabricRGB = templateId === BLOUSE_ID ? BLOUSE_RGB : hexToRgb(PROJECTS[templateId]?.color || '#7a1f2b');
+      if (!fabricRGB) fabricRGB = templateId === BLOUSE_ID ? BLOUSE_RGB : TEMPLATES[templateId]?.meta.color || hexToRgb(PROJECTS[templateId]?.color || '#7a1f2b');
 
       const t = TEMPLATES[templateId];
       setStatus(sized(templateId) ? `Drafting the ${t.meta.short.toLowerCase()} for size ${size}…` : `Drafting the ${t.meta.short.toLowerCase()}…`);
@@ -193,7 +197,7 @@ export default function GuideGenerator() {
             </div>
           ))}
         </div>
-        <button className="linkish" onClick={useSample}>Try it with our sample blouse photos</button>
+        <p className="small">Try it with our sample photos: <button className="linkish" onClick={() => useSample('blouse')}>saree blouse</button> or <button className="linkish" onClick={() => useSample('gown')}>evening gown</button></p>
       </div>
 
       <div role="tabpanel" id="gpanel-project" aria-labelledby="gtab-project" hidden={tab !== 'project'}>

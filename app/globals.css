@@ -252,6 +252,7 @@ footer a:hover{color:var(--on-mat)}
 .linkish{background:none;border:0;padding:0;margin-top:10px;color:var(--mat-text);font-weight:600;text-decoration:underline;cursor:pointer;font-size:.9rem}
 .gen-actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:14px}
 .gen-actions .linkish{margin-top:0}
+.gen p.small .linkish{margin-top:0;font-size:inherit}
 .gen .btn[disabled]{opacity:.5;cursor:not-allowed}
 .gen-status{font-size:.88rem;color:var(--ink);margin-top:10px;min-height:1.4em}
 .gen-note{font-size:.78rem;color:var(--muted);margin-top:4px}
