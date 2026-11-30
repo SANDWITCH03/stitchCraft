@@ -257,14 +257,11 @@ footer a:hover{color:var(--on-mat)}
 .gen-note{font-size:.78rem;color:var(--muted);margin-top:4px}
 .player-intro{padding:10px 16px 0;color:var(--on-mat-muted);font-size:.88rem}
 .pdf-parts{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.p2g-solo{grid-template-columns:minmax(0,1fr)}
+@media (min-width:900px){.p2g-solo .pdf-parts{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 28px}}
 .pdf-parts li{display:grid;grid-template-columns:32px minmax(0,1fr);gap:12px}
 .pdf-parts .n{width:28px;height:28px;border-radius:50%;background:var(--mat);color:var(--on-mat);display:grid;place-items:center;font-weight:700;font-size:.85rem}
 .pdf-parts p{color:var(--muted);font-size:.95rem;margin-top:2px}
-.sample{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:20px;align-items:center}
-@media (max-width:560px){.sample{grid-template-columns:minmax(0,1fr)}}
-.sample img{width:100%;border-radius:10px;display:block}
-.sample p{color:var(--muted);margin:8px 0 14px}
-.sample .proto{grid-column:1/-1;margin:0}
 .gate{margin-top:14px;border:1.5px solid var(--spool);background:var(--paper);border-radius:var(--r);padding:14px}
 .gate p{color:var(--muted);font-size:.9rem;margin:4px 0 10px}
 .gate-actions{display:flex;gap:10px;flex-wrap:wrap}

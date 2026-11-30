@@ -107,7 +107,7 @@ export default function Home() {
         <div className="wrap">
           <span className="eyebrow">Inside the PDF</span>
           <h2 style={{ marginTop: 12 }}>Everything you need to sew it, in order.</h2>
-          <p className="lede" style={{ marginTop: 14 }}>Each guide is drafted for the size you pick and written for beginners. Here is what you get, and a sample made from a real blouse photo.</p>
+          <p className="lede" style={{ marginTop: 14 }}>Each guide is drafted for the size you pick and written for beginners. Here is what you get.</p>
           <PhotoToGuide />
         </div>
       </section>
