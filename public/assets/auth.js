@@ -105,7 +105,10 @@
       const n = new URLSearchParams(location.search).get('next');
       // only allow same-folder page names, or the home page with a simple query and anchor
       const ok = n && (/^[\w-]+\.html([?#].*)?$/.test(n) || /^\/(\?[\w=&%.-]*)?(#[\w-]*)?$/.test(n));
-      return ok ? n : (fallback || 'account.html');
+      if (ok) return n;
+      // A PDF made on the home page is waiting to be downloaded: go back to it.
+      try { if (localStorage.getItem('sc_pdf_pending') === '1') return '/?pdf=ready#studio'; } catch (e) { /* storage blocked */ }
+      return fallback || 'account.html';
     }
   };
   window.Auth = Auth;

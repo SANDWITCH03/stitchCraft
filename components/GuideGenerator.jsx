@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 import { SIZES, DEFAULT_SIZE } from '@/lib/guide/sizes';
 import { TEMPLATES, BLOUSE_ID, GOWN_ID, makeGuide, templateFromText } from '@/lib/guide/index';
 import { PROJECTS } from '@/lib/projects';
-import { currentUser, loginUrl, signupUrl, savePending, loadPending, clearPending } from '@/lib/authClient';
+import { currentUser, loginUrl, signupUrl, savePending, loadPending, clearPending, hasPending } from '@/lib/authClient';
 
 const SLOTS = [
   { key: 'front', label: 'Front', required: true },
@@ -48,16 +48,26 @@ export default function GuideGenerator() {
   useEffect(() => () => urls.current.forEach((u) => URL.revokeObjectURL(u)), []);
   const track = (u) => { urls.current.push(u); return u; };
 
-  // Back from logging in: hand over the PDF that was waiting.
+  // Back from logging in: hand over the PDF that was waiting, and download it.
   useEffect(() => {
-    if (new URLSearchParams(location.search).get('pdf') !== 'ready') return;
+    const back = new URLSearchParams(location.search).get('pdf') === 'ready';
+    if (!back && !hasPending()) return;
     (async () => {
       const p = await loadPending();
-      if (!p?.blob) return;
-      setResult({ ...p, url: track(URL.createObjectURL(p.blob)) });
-      if (currentUser()) setStatus(`Welcome back. Your ${p.pages}-page PDF is ready to download.`);
-      else { setGate(true); setStatus('Your PDF is ready. Log in or sign up to download it.'); }
-      history.replaceState(null, '', location.pathname + location.hash);
+      if (back) history.replaceState(null, '', location.pathname + location.hash);
+      if (!p?.blob) {
+        clearPending();
+        if (back) setStatus('Your PDF could not be kept while you logged in. Press "Generate PDF" again to make it.');
+        return;
+      }
+      const url = track(URL.createObjectURL(p.blob));
+      setResult({ ...p, url });
+      document.getElementById('studio')?.scrollIntoView({ block: 'start' });
+      if (currentUser()) {
+        const a = dlRef.current; a.href = url; a.download = p.name; a.click();
+        clearPending();
+        setStatus(`Welcome back. Your ${p.pages}-page PDF is downloading. If it does not start, press "Download PDF".`);
+      } else { setGate(true); setStatus('Your PDF is ready. Log in or sign up to download it.'); }
     })();
   }, []);
 
@@ -155,7 +165,8 @@ export default function GuideGenerator() {
       clearPending();
       return;
     }
-    await savePending({ blob: result.blob, name: result.name, pages: result.pages, title: result.title });
+    const kept = await savePending({ blob: result.blob, name: result.name, pages: result.pages, title: result.title });
+    if (!kept) console.warn('StitchCraft: could not keep the PDF while logging in');
     setGate(true);
     setStatus('Log in or sign up to download your PDF. It will be waiting for you when you come back.');
   };
